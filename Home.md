@@ -1,0 +1,1 @@
+Initialising the wiki. The project overview follows in the next commit.
