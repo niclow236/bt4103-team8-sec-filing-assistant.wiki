@@ -1,8 +1,8 @@
 # User Stories
 
-Eighteen of the 45 open issues have somebody outside the team who benefits from them. Those are written as stories here. The rest are engineering work that holds these stories up — index formats, test harnesses, release tooling — and are not dressed up as stories, because a story with no user is a task with extra words.
+Eighteen of the 45 issues in the backlog have somebody outside the team who benefits from them. Those are written as stories here. The rest are engineering work that holds these stories up: index formats, test harnesses, release tooling. They are not written up as stories, because a story with no user is a task with extra words.
 
-Acceptance criteria stay on the issues rather than being copied here, so there is one version to keep current. Each story links to the issue that carries them.
+Acceptance criteria stay on the issues rather than being copied here, so there is one version to keep current. Each story links to the issue that carries its criteria.
 
 ## Personas
 
@@ -51,7 +51,7 @@ Acceptance criteria stay on the issues rather than being copied here, so there i
 
 ## Asking the question
 
-**US-12 · Plain English, understood out loud** · [#28](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/28) · research analyst
+**US-12 · Plain English, and I can see what it understood** · [#28](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/28) · research analyst
 > I want to type a question the way I would ask a colleague, and see which company and year the system took from it, so that I can correct a misreading before reading the answer.
 
 **US-13 · One question, several parts** · [#35](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/35) · research analyst
@@ -86,4 +86,4 @@ These are tracked as tasks. Each supports the stories above, but no analyst, aud
 | Reporting for the team and the panel | [#41](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/41) |
 | Repository hygiene, tests, release | [#10](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/10), [#12](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/12), [#49](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/49), [#50](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/50), [#51](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/51), [#52](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/52), [#53](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/53) |
 
-Two of these are worth watching in planning. [#41](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/41) (Results page) and the evaluation issues produce the comparative findings the report is built on, so they are load-bearing for the grade even though no end user asks for them.
+The evaluation issues and [#41](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/41) (Results page) produce the comparative findings the report is built on. No end user asks for them, and they are still the ones that decide the grade.

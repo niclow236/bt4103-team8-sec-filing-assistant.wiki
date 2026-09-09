@@ -9,7 +9,7 @@ Setup and how to run the pipeline are in the [README](https://github.com/niclow2
 
 ## The problem
 
-The project is not solving "filings are long and hard to read". It is solving this:
+The project is not solving "filings are long and hard to read".
 
 > Retrieve the exact right passage, not merely a similar-looking one, from a corpus of near-identical financial text, and generate an answer that cites it verifiably.
 
@@ -34,10 +34,14 @@ Layers 1–3 are built, verified, and reproducible from an empty `data/`.
 | Companies | 10 US-listed tech firms, present in every fiscal year |
 | Passages | 16,264 (12,206 prose, 4,058 table) |
 | Passage size | median 1,472 characters, largest 2,090 |
-| Over the 512-token embedding window | 0.12% of passages |
+| Passages over the 512-token cap | 0.12% |
 | Carry a section heading | 86% |
 
-Verified against live EDGAR and its XBRL structured data: 50 of 50 filings match on CIK, form, filing date, accession number and period of report; 32,934 of 32,934 table rows trace back to their source grid; prose sentences are 94.4% verbatim against the source Item, with every remaining case accounted for by carried headings and page-break repairs; zero paragraphs lost, zero duplicate chunk IDs, zero orphan passages, zero out-of-range table pointers, zero passages that cannot build a full citation; no filing is missing a key Item; 65 of 65 sampled XBRL figures are present in indexed passages, every one inside a table passage.
+Every filing was checked against live EDGAR: 50 of 50 match on CIK, form, filing date, accession number and period of report, and none is missing a key Item.
+
+Every passage was checked against the filing it came from. 32,934 of 32,934 table rows trace back to their source grid. Prose sentences are 94.4% verbatim against the source Item, and every remaining case is accounted for by a carried heading or a page-break repair. Zero paragraphs lost, zero duplicate chunk IDs, zero orphan passages, zero out-of-range table pointers, zero passages that cannot build a full citation.
+
+Checked against XBRL: 65 of 65 sampled ground-truth figures are present in indexed passages, every one inside a table passage.
 
 The corpus is scoped by **fiscal year, not filing year**, so a cross-company question about FY2024 reaches the same year for all ten firms. Preprocessing was scheduled for weeks 6–9 and finished in week 4.
 
@@ -86,7 +90,7 @@ The project is a comparative study, so every technique has to be measurable in i
 - **Benchmark.** 150 hand-written Q&A pairs, 25 per member, each with a gold answer, gold chunk IDs, two hand-picked hard negatives (a peer's near-identical boilerplate and the same company's prior-year filing), difficulty and reasoning-type labels, plus an unanswerable subset to test abstention. 20% double-annotated for inter-annotator agreement. A second set is generated mechanically from the XBRL facts store and reported separately, because it measures whether exact figures are findable rather than whether hard questions are answerable.
 - **Retrieval metrics.** Recall@k, nDCG@10, MRR, hard-negative accuracy.
 - **Answer metrics.** Faithfulness, citation precision and recall, correctness, abstention rate, latency, cost.
-- **Ablation matrix.** C0 naive BM25 → C1 section-aware chunks → C2 dense → C3 hybrid → C4 metadata filter → C5 reranking → C6 decomposition and verification. Row C0 must be a truly naive system, or the gain from section-aware chunking is invisible.
+- **Ablation matrix.** C0 naive BM25 → C1 section-aware chunks → C2 dense → C3 hybrid → C4 metadata filter → C5 reranking → C6 decomposition and verification. Row C0 has to be the unimproved system, or the gain from section-aware chunking is invisible.
 
 ## Roadmap
 
