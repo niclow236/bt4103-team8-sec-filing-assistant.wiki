@@ -32,11 +32,12 @@ Layers 1–3 are built, verified, and reproducible from an empty `data/`.
 |---|---|
 | Filings | 50 · Form 10-K · fiscal years 2021–2025 |
 | Companies | 10 US-listed tech firms, present in every fiscal year |
-| Passages | 10,371 (5,231 prose, 5,140 table) |
-| Key-Item passages | 8,564, from Items 1, 1A, 7, 7A and 8 |
-| Tables rebuilt as grids | 3,648 of 3,686 (99%) |
+| Passages | 16,264 (12,206 prose, 4,058 table) |
+| Passage size | median 1,472 characters, largest 2,090 |
+| Over the 512-token embedding window | 0.12% of passages |
+| Carry a section heading | 86% |
 
-Verified against live EDGAR and its XBRL structured data: 50 of 50 filings match on CIK, form, filing date, accession number and period of report; Item text matches an independent extraction path character for character; 45,945 of 45,945 table rows trace back to their source table; zero paragraphs lost, zero duplicate chunk IDs, zero passages that cannot build a full citation; 65 of 65 sampled XBRL figures are present in indexed passages, every one inside a table passage.
+Verified against live EDGAR and its XBRL structured data: 50 of 50 filings match on CIK, form, filing date, accession number and period of report; 32,934 of 32,934 table rows trace back to their source grid; prose sentences are 94.4% verbatim against the source Item, with every remaining case accounted for by carried headings and page-break repairs; zero paragraphs lost, zero duplicate chunk IDs, zero orphan passages, zero out-of-range table pointers, zero passages that cannot build a full citation; no filing is missing a key Item; 65 of 65 sampled XBRL figures are present in indexed passages, every one inside a table passage.
 
 The corpus is scoped by **fiscal year, not filing year**, so a cross-company question about FY2024 reaches the same year for all ten firms. Preprocessing was scheduled for weeks 6–9 and finished in week 4.
 
@@ -46,7 +47,7 @@ The corpus is scoped by **fiscal year, not filing year**, so a cross-company que
 |---|---|---|
 | L1 Acquire | EDGAR client, rate-limited, resumable manifest | Done |
 | L2 Parse | Segment into Items, rebuild tables as grids | Done |
-| L3 Chunk | Section-aware passages, metadata attached | Done |
+| L3 Chunk | Section-aware passages at 1,800 characters, metadata attached | Done |
 | L4 Index | Dense vectors + BM25 + structured XBRL facts store | Next |
 | L5 Retrieve | Metadata filter → BM25 ∥ dense → fuse → rerank | Planned |
 | L6 Generate | LLM answers only from retrieved passages | Planned |
@@ -98,14 +99,19 @@ The project is a comparative study, so every technique has to be measurable in i
 | M4 — Full Experiment Matrix & Code Freeze | 12 Nov | C0–C6, chunk-size sweep, regression tests, release tag |
 | M5 — Demo Readiness & Handover | 20 Nov | Demo snapshot, smoke test, artefact archive |
 
-## Decisions still open
+## Decisions
 
-1. **Chunk size.** The pipeline is built at 4,000 characters; the deck and the Snowflake finance-RAG result say ~1,800. At 4,000, a 512-token embedder silently truncates about half of every passage. Decide before 18 Sep.
-2. **Corpus width.** 10 firms built, 10–20 in scope. Extending is a config change plus a pipeline run, but it doubles the benchmark's coverage burden.
-3. **Overlap units.** The deck mixes characters and tokens; the pipeline measures both in characters. Pick one.
-4. **Index stack.** The blueprint names Qdrant + BGE-M3 + DuckDB; the tentative architecture names Chroma + Parquet. Not yet reconciled.
-5. **Generation.** Hosted API or fully local, and who funds and caps the budget. Generation is provider-agnostic with a local Ollama fallback, so this never blocks development or a demo.
-6. **Demo latency.** The full pipeline is realistically 5–15 seconds per query.
+Settled in [#54](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/54), merged 9 Sep:
+
+- **Chunk size is 1,800 characters.** At the previous 4,000, a 512-token embedder would have truncated about half of every passage at embed time with no warning. Passages over 2,048 characters fell from 6.6% to 0.12%.
+- **One unit, everywhere.** Budget and overlap are both characters, stated in `constants.py` and in the CLI help. No token-unit claim remains in the repo.
+
+Still open:
+
+1. **Corpus width.** 10 firms built, 10–20 in scope. Extending is a config change plus a pipeline run, but it doubles the benchmark's coverage burden.
+2. **Index stack.** The blueprint names Qdrant + BGE-M3 + DuckDB; the tentative architecture names Chroma + Parquet. Not yet reconciled, and L4 depends on it.
+3. **Generation.** Hosted API or fully local, and who funds and caps the budget. Generation is provider-agnostic with a local Ollama fallback, so this never blocks development or a demo.
+4. **Demo latency.** The full pipeline is realistically 5–15 seconds per query.
 
 ## Team
 

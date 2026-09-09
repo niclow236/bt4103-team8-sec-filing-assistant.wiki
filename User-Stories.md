@@ -29,7 +29,7 @@ Acceptance criteria stay on the issues rather than being copied here, so there i
 **US-05 · A shortlist worth reading** · [#21](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/21) · junior analyst
 > I want the handful of passages most likely to answer the question, not the fifty that were considered, so that checking the evidence takes a minute rather than an afternoon.
 
-**US-06 · The whole passage is searchable** · [#9](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/9) · research analyst
+**US-06 · The whole passage is searchable** · [#9](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/9) · research analyst · **delivered in [#54](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/54)**
 > I want the full text of a section searchable, including long financial tables, so that an answer sitting in the second half of a passage is not invisible to the system.
 
 **US-07 · Peers, five years deep** · [#11](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/11) · investor doing due diligence
