@@ -98,10 +98,15 @@ The project is a comparative study, so every technique has to be measurable in i
 |---|---|---|
 | M0 — Pipeline Foundations | 10 Sep | L1–L3, delivered |
 | M1 — Corpus Lock & Chunk Calibration | 18 Sep | Chunk size, overlap units, company count; requirement presentation |
-| M2 — Retrieval Engine & Evaluation Harness | 16 Oct | L4–L6 behind one Retriever interface, rows C0–C4; interim presentation |
-| M3 — Grounded Answers & Streamlit App | 5 Nov | L7–L8; UI freezes on this date |
-| M4 — Full Experiment Matrix & Code Freeze | 12 Nov | C0–C6, chunk-size sweep, regression tests, release tag |
-| M5 — Demo Readiness & Handover | 20 Nov | Demo snapshot, smoke test, artefact archive |
+| M2 — Retrieval Engine & Evaluation Harness | 25 Sep | L4–L6 behind one Retriever interface, rows C0–C4 |
+| M3 — Grounded Answers & Streamlit App | 2 Oct | L7–L8; UI freezes on this date |
+| M4 — Full Experiment Matrix & Code Freeze | 9 Oct | C0–C6, chunk-size sweep, regression tests, release tag |
+| M5 — Demo Readiness & Handover | 16 Oct | Demo snapshot, smoke test, artefact archive; interim presentation |
+
+Weekly from M2 onwards. The schedule closes on the interim presentation rather
+than the final, so the four weeks between 16 October and the final presentation
+on 13 November are for the report and the deck, not for building. Anything still
+open on 16 October eats into that buffer rather than into slack that exists.
 
 ## Decisions
 
