@@ -54,10 +54,10 @@ The corpus is scoped by **fiscal year, not filing year**, so a cross-company que
 |---|---|---|
 | L1 Acquire | EDGAR client, rate-limited, resumable manifest | Done |
 | L2 Parse | Segment into Items, rebuild tables as grids | Done |
-| L3 Chunk | Section-aware passages at 1,800 characters, metadata attached | Done |
+| L3 Chunk | Section-aware passages: prose 1,800 characters, tables 720, both ≈450 tokens | Done |
 | L4 Index | Chroma dense vectors + BM25 pickle + XBRL facts Parquet | Done |
 | L5 Retrieve | Metadata filter → BM25 ∥ dense → RRF fuse → rerank | BM25, dense and hybrid done; reranker not yet built |
-| L6 Generate | LLM answers only from retrieved passages | Planned — `src/rag/` does not exist yet |
+| L6 Generate | Local generation through Ollama, answering only from retrieved passages | `records.py`, `query.py`, `prompt.py` merged; `generate.py` in review ([#78](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/78)) |
 | L7 Verify | Citation resolution, numeric consistency, abstention | Planned |
 | L8 Serve | Streamlit app, the live demo deliverable | Planned |
 
@@ -147,10 +147,11 @@ Settled since:
 - **Corpus width: 15 firms.** Chosen by whether a filing parses into citable Items, not by market capitalisation. 75 filings, rectangular across fiscal years 2021–2025.
 - **Index stack: Chroma + bge-base-en-v1.5 + rank-bm25 + Parquet.** This closes the discrepancy between the architecture blueprint (Qdrant + BGE-M3 + DuckDB) and the tentative architecture (Chroma + Parquet). The code went with the embedded options, and the blueprint has been corrected to match rather than the other way round.
 
+- **Generation runs locally through Ollama.** Settled in [#79](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/79), 16 Sep. The charter allocates no budget, so a hosted provider cannot be what ships: no API key handling in `src/` or `requirements.txt`, and a provider other than Ollama is refused with a message saying why. Answers are held to a Pydantic schema passed to Ollama as the output format, so a source number outside the prompt's sources cannot be decoded. This answers open questions 1 and 2 from the requirements deck.
+
 Still open:
 
-1. **Generation.** Hosted API or fully local, and who funds and caps the budget. Generation is provider-agnostic with a local Ollama fallback, so this never blocks development or a demo.
-2. **Demo latency.** The full pipeline is realistically 5–15 seconds per query.
+1. **Demo latency.** First measurements on a team laptop ([#81](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/81)): the grounded prompt runs 2,700–3,300 tokens and `llama3.2:3b` generates at 7.6 tokens a second on CPU. A 2 GB GPU is 4.4× *slower* than CPU, because Ollama places only 3 of 29 layers on it, so GPU layers have to be set per machine. Ollama also truncates a prompt that exceeds its context window from the front, with no error, so the window has to be set per request.
 
 ## Team
 
