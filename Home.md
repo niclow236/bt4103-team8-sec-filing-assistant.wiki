@@ -7,7 +7,7 @@ Sponsor: Prof Oh Hyelim · Final presentation **13 November 2026**
 
 Setup and how to run the pipeline are in the [README](https://github.com/niclow236/bt4103-team8-sec-filing-assistant#readme). The backlog is in [Milestones](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/milestones) and [Issues](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues), and the eighteen end-user stories behind them are in [User Stories](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/wiki/User-Stories).
 
-*Page last reconciled against the code on 14 September 2026, at commit `95ce044`.*
+*Page last reconciled against the code on 19 September 2026, at commit `43fdbf4`.*
 
 ## The problem
 
@@ -28,7 +28,7 @@ Two failure modes the design targets:
 
 ## Where the project stands
 
-Layers 1–4 are built and reproducible from an empty `data/`. Hybrid retrieval merged on 14 September, which completes the three-way comparison the project's second objective asks for.
+Layers 1–4 are built and reproducible from an empty `data/`. Hybrid retrieval merged on 14 September, which completes the three-way comparison the project's second objective asks for. Answer generation merged on 18 September ([#78](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/78)), so a question now runs end to end: parsed, retrieved, prompted and answered with `[n]` markers.
 
 | Measure | Current state |
 |---|---|
@@ -38,11 +38,14 @@ Layers 1–4 are built and reproducible from an empty `data/`. Hybrid retrieval 
 | Passage size | median 1,186 characters, largest 2,090, smallest 84 |
 | Passages over 2,048 characters | 0.07% |
 | Carry a subsection heading | 71% |
-| Benchmark questions written | **0 of 150** |
+| Benchmark questions in `benchmark/questions.jsonl` | **0 of 150** |
+| Draft questions in the team's question bank | 48 (40 originals, 8 paraphrases) |
 
 Passage counts by Item: 8 → 11,746 · 1A → 4,891 · 7 → 4,052 · 15 → 2,821 · 1 → 2,623 · 7A → 433 · 16 → 363 · 5 → 299.
 
 **Company selection is a parsing decision, not a market-cap decision.** Six large caps were tried and dropped because their filings cannot be split into citable Items: Intel and IBM answer Items 7 and 8 by cross-reference to a separately filed document; Applied Materials' Item 8 truncates at 8,650 characters, losing the financial statements; Qualcomm's Item 1 runs to 200,000 characters in FY2024 because the Item 1A boundary is missed, so its risk factors land under the wrong citation. NVIDIA and AMD were dropped earlier for the same class of reason.
+
+**The first end-to-end test points at retrieval.** On 18 September the 48 draft questions were run through the real pipeline against four open-weight models on Mistral's free API ([write-up](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/blob/main/docs/mistral-free-tier-evaluation.md)). The right company, year and Item were retrieved for 44 of 48, but the expected figure reached the prompt for only 12 of the 28 figure questions: the right section comes back, the table row holding the number does not. Both Ministral models stated all 12 of those figures correctly and mostly abstained on the rest. The retrieval fixes are [#85](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/85)–[#89](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/89). These checks are automatic; hand grading is still to do.
 
 The corpus is scoped by **fiscal year, not filing year**, so a cross-company question about FY2024 reaches the same year for all fifteen firms. Preprocessing was scheduled for weeks 6–9 and finished in week 4.
 
@@ -56,9 +59,9 @@ The corpus is scoped by **fiscal year, not filing year**, so a cross-company que
 | L2 Parse | Segment into Items, rebuild tables as grids | Done |
 | L3 Chunk | Section-aware passages: prose 1,800 characters, tables 720, both ≈450 tokens | Done |
 | L4 Index | Chroma dense vectors + BM25 pickle + XBRL facts Parquet | Done |
-| L5 Retrieve | Metadata filter → BM25 ∥ dense → RRF fuse → rerank | BM25, dense and hybrid done; reranker not yet built |
-| L6 Generate | Local generation through Ollama, answering only from retrieved passages | `records.py`, `query.py`, `prompt.py` merged; `generate.py` in review ([#78](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/78)) |
-| L7 Verify | Citation resolution, numeric consistency, abstention | Planned |
+| L5 Retrieve | Metadata filter → BM25 ∥ dense → RRF fuse → rerank | BM25, dense and hybrid done, each applying the metadata pre-filter and table boost ([#74](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/74)); reranker not yet built |
+| L6 Generate | Question parsing, grounded prompt, streamed generation held to an answer schema | Done: `query.py`, `prompt.py`, `generate.py` merged; runs on Ollama |
+| L7 Verify | Citation resolution, numeric consistency, abstention | Citation resolution in review ([#91](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/91)); numeric and groundedness checks ([#32](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/32)) not started |
 | L8 Serve | Streamlit app, the live demo deliverable | Planned |
 
 Query-time flow:
@@ -82,7 +85,7 @@ question
 
 ### The stack as built
 
-Everything below is in `src/retrieval/constants.py` and `requirements.txt`, not aspiration.
+Everything below is in `src/retrieval/constants.py`, `src/rag/constants.py` and `requirements.txt`, not aspiration.
 
 | Component | Choice | Why |
 |---|---|---|
@@ -92,6 +95,9 @@ Everything below is in `src/retrieval/constants.py` and `requirements.txt`, not 
 | Facts store | **Parquet**, `data/index/facts.parquet` | One file, no database to install; numeric questions are a lookup, not a search |
 | Fusion | Reciprocal rank fusion, k = 60, equal weights | Rank-based, so a BM25 score and a cosine similarity never have to be put on one scale |
 | Candidate depth | 50 per method, narrowed to 8 | Broad-then-narrow; 8 passages at ~1,800 characters is roughly 14k characters of prompt |
+| Generator | **Ollama**, `llama3.2:3b` by default, through LangChain's `ChatOllama` | Runs on each member's own machine with no API key; on a team laptop `llama3.1:8b` took 10.4 minutes for a question the 3B model answered in 3.2 |
+| Answer shape | Pydantic `GroundedAnswer`, sent to Ollama as the output schema; prompt `grounded_v4` | The schema only admits source numbers 1 to 8, so the model cannot cite a source it was not shown |
+| Context window | 8,192 tokens, set on every request | Ollama silently cuts an over-long prompt from the front; prompts run 2,700–3,400 tokens |
 | Reranker (planned) | `cross-encoder/ms-marco-MiniLM-L-6-v2`, 22M params, CPU-viable | The model most published rerank numbers are measured against, so ours are comparable; `bge-reranker-base` is the stronger fallback |
 
 Vectors are normalised at encode time and scored by cosine, and a context header — company, ticker, fiscal year, form, Item, title — is prepended **at embed time only** and never stored. A table passage of bare figures embeds nowhere useful on its own; the header fixes that without letting our own annotation end up inside a citation.
@@ -109,7 +115,7 @@ Three design commitments explain most of the code:
 The project is a comparative study, so every technique has to be measurable in isolation.
 
 - **Benchmark.** 150 hand-written Q&A pairs, 25 per member, each with a gold answer, gold chunk IDs, two hand-picked hard negatives (a peer's near-identical boilerplate and the same company's prior-year filing), difficulty and reasoning-type labels, plus an unanswerable subset to test abstention. 20% double-annotated for inter-annotator agreement. A second set is generated mechanically from the XBRL facts store and reported separately, because it measures whether exact figures are findable rather than whether hard questions are answerable.
-  The record format is fixed and the loader is built (`src/evaluation/benchmark.py`, `benchmark/schema.md`); it rejects missing fields, duplicate question IDs and any chunk ID absent from the current corpus. **`benchmark/questions.jsonl` does not exist yet** — nothing can be measured until it does.
+  The record format is fixed and the loader is built (`src/evaluation/benchmark.py`, `benchmark/schema.md`); it rejects missing fields, duplicate question IDs and any chunk ID absent from the current corpus. It also takes comparison, change-over-time and unanswerable questions, which leave `ticker` or `fiscal_year` null or have no supporting chunks. **`benchmark/questions.jsonl` does not exist yet.** The 48 draft questions sit in the team's question bank, copied to `notebooks/test_data/test_questions.csv`; all are single-company, single-year and answerable, and none carries gold chunk IDs, so they cannot yet score retrieval.
 - **Retrieval metrics.** Recall@k, nDCG@10, MRR, hard-negative accuracy.
 - **Answer metrics.** Faithfulness, citation precision and recall, correctness, abstention rate, latency, cost.
 - **Ablation matrix.** C0 naive BM25 → C1 section-aware chunks → C2 dense → C3 hybrid → C4 metadata filter → C5 reranking → C6 decomposition and verification. Row C0 has to be the unimproved system, or the gain from section-aware chunking is invisible.
@@ -121,7 +127,7 @@ Run traceability is by log file rather than by config directory: every download,
 | Milestone | Due | Scope |
 |---|---|---|
 | M0 — Pipeline Foundations | 10 Sep | L1–L3, delivered |
-| M1 — Corpus Lock & Chunk Calibration | 18 Sep | Chunk size, overlap units, company count; requirement presentation |
+| M1 — Corpus Lock & Chunk Calibration | 18 Sep | Chunk size, overlap units, company count; requirement presentation — delivered |
 | M2 — Retrieval Engine & Evaluation Harness | 25 Sep | L4–L6 behind one Retriever interface, rows C0–C4 |
 | M3 — Grounded Answers & Streamlit App | 9 Oct | L7–L8; UI freezes on this date |
 | M4 — Full Experiment Matrix & Code Freeze | 23 Oct | C0–C6, chunk-size sweep, regression tests, release tag |
@@ -133,7 +139,7 @@ before rather than something built for the occasion. M5 lands a week before the
 final presentation on 13 November, and that week is the buffer: building may run
 past the interim, but nothing is scheduled to finish after 6 November.
 
-> **Dates to reconcile.** The due dates above are the buffered schedule. The dates recorded against the GitHub milestones are later — M2 16 Oct, M3 5 Nov, M4 12 Nov, M5 20 Nov. One of the two is wrong and they should be brought into line before the requirement presentation, because both appear in team documents.
+The GitHub milestones carry the same dates. At this revision M2 has 8 issues open against 21 closed, six days before it is due.
 
 ## Decisions
 
@@ -147,11 +153,12 @@ Settled since:
 - **Corpus width: 15 firms.** Chosen by whether a filing parses into citable Items, not by market capitalisation. 75 filings, rectangular across fiscal years 2021–2025.
 - **Index stack: Chroma + bge-base-en-v1.5 + rank-bm25 + Parquet.** This closes the discrepancy between the architecture blueprint (Qdrant + BGE-M3 + DuckDB) and the tentative architecture (Chroma + Parquet). The code went with the embedded options, and the blueprint has been corrected to match rather than the other way round.
 
-- **Generation runs locally through Ollama.** Settled in [#79](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/79), 16 Sep. The charter allocates no budget, so a hosted provider cannot be what ships: no API key handling in `src/` or `requirements.txt`, and a provider other than Ollama is refused with a message saying why. Answers are held to a Pydantic schema passed to Ollama as the output format, so a source number outside the prompt's sources cannot be decoded. This answers open questions 1 and 2 from the requirements deck.
+- **Answers are held to a schema, and the model never writes a citation.** Settled in [#79](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/79), 16 Sep. A Pydantic schema is passed to the model as its output format, so a source number outside the prompt's sources cannot be decoded. The code runs generation locally through Ollama, with no API key handling in `src/`, and refuses any other provider with a message saying why. Whether Ollama is also what the demo runs on is open again; see below.
 
 Still open:
 
-1. **Demo latency.** First measurements on a team laptop ([#81](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/81)): the grounded prompt runs 2,700–3,300 tokens and `llama3.2:3b` generates at 7.6 tokens a second on CPU. A 2 GB GPU is 4.4× *slower* than CPU, because Ollama places only 3 of 29 layers on it, so GPU layers have to be set per machine. Ollama also truncates a prompt that exceeds its context window from the front, with no error, so the window has to be set per request.
+1. **Where generation runs for the demo.** On a team laptop, `llama3.2:3b` takes 2.3–3.4 minutes per answer on CPU, almost all of it reading a 2,700–3,400-token prompt; a 2 GB GPU is 4.4× *slower* than CPU because Ollama places only 3 of 29 layers on it ([#81](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/81)). The 18 September evaluation found that Mistral's free API meets the 10–30 second target with room to spare — a median of 2.2 s end to end for Ministral 3 14B — having used about $0.02 of the $10 monthly allowance by mid-run, and recommends Ministral 3 14B with Ministral 3 8B as the fallback. That would overturn the no-API-key position above, and it is not built: adding Mistral as a provider in `generate.py`, and whose key the hosted app uses, still need a team decision. [#85](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/85) already assumes a hosted model when it proposes raising `FINAL_K` above 8.
+2. **Figures in answers.** Every model rounded figures despite the prompt's rule to quote them exactly, and Ministral 3 14B wraps them in markdown bold. Either the rule is tightened or figures are checked after generation, which is [#32](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/32)'s territory.
 
 ## Team
 
