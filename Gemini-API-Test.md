@@ -1,6 +1,6 @@
 # Gemini API free plan: a test against Ministral
 
-**Date:** 24 September 2026 · **Branch:** `feature/gemini-generation-test`, from `main` at `ea61e98`, not pushed yet · **Run by:** Jarren
+**Date:** 24 September 2026 · **Branch:** `feature/gemini-generation-test`, from `main` at `ea61e98`, discarded afterwards; this page and its data file are the record · **Run by:** Jarren
 
 ## Summary
 
