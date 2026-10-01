@@ -1,8 +1,10 @@
 # User Stories
 
-Eighteen of the 45 issues in the backlog have somebody outside the team who benefits from them. Those are written as stories here. The rest are engineering work that holds these stories up: index formats, test harnesses, release tooling. They are not written up as stories, because a story with no user is a task with extra words.
+Eighteen of the 45 issues in the original backlog have somebody outside the team who benefits from them. Those are written as stories here. The rest are engineering work that holds these stories up: index formats, test harnesses, release tooling. They are not written up as stories, because a story with no user is a task with extra words.
 
 Acceptance criteria stay on the issues rather than being copied here, so there is one version to keep current. Each story links to the issue that carries its criteria.
+
+Fourteen of the eighteen are delivered, each marked with the pull request that closed its issue. The four still open, US-15 to US-18, are all the app's.
 
 ## Personas
 
@@ -14,50 +16,50 @@ Acceptance criteria stay on the issues rather than being copied here, so there i
 
 ## Finding the right passage
 
-**US-01 · Right company, right year** · [#22](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/22) · research analyst
+**US-01 · Right company, right year** · [#22](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/22) · research analyst · **delivered in [#74](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/74)**
 > I want every search restricted to the company and fiscal year I named, so that I am never shown last year's risk factors, or a peer's near-identical paragraph, as though it were this company's.
 
-**US-02 · Found by meaning, not by wording** · [#19](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/19) · research analyst
+**US-02 · Found by meaning, not by wording** · [#19](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/19) · research analyst · **delivered in [#71](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/71)**
 > I want a passage found when I describe what I am looking for in my own words, so that I do not have to guess the filing's exact phrasing to find it.
 
-**US-03 · Exact terms still work** · [#16](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/16) · auditor
+**US-03 · Exact terms still work** · [#16](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/16) · auditor · **delivered in [#65](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/65)**
 > I want an exact term like "material weakness" to return the passages that contain it, so that a checklist item I must confirm word for word does not depend on a model's sense of similarity.
 
-**US-04 · Both searches, no choosing** · [#20](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/20) · research analyst
+**US-04 · Both searches, no choosing** · [#20](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/20) · research analyst · **delivered in [#73](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/73)**
 > I want keyword and meaning-based search run together and merged, so that I do not have to decide in advance which kind of search my question needs.
 
-**US-05 · A shortlist worth reading** · [#21](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/21) · junior analyst
+**US-05 · A shortlist worth reading** · [#21](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/21) · junior analyst · **delivered in [#93](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/93)**
 > I want the handful of passages most likely to answer the question, not the fifty that were considered, so that checking the evidence takes a minute rather than an afternoon.
 
 **US-06 · The whole passage is searchable** · [#9](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/9) · research analyst · **delivered in [#54](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/54)**
 > I want the full text of a section searchable, including long financial tables, so that an answer sitting in the second half of a passage is not invisible to the system.
 
-**US-07 · Peers, five years deep** · [#11](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/11) · investor doing due diligence
+**US-07 · Peers, five years deep** · [#11](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/11) · investor doing due diligence · **delivered in [#55](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/55)**
 > I want the same set of tech companies covered for every year in scope, so that "how do these firms compare on X in FY2024" returns all of them rather than whichever happened to be indexed.
 
 ## Trusting the answer
 
-**US-08 · A citation I can check** · [#31](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/31) · auditor
+**US-08 · A citation I can check** · [#31](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/31) · auditor · **delivered in [#91](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/91)**
 > I want every claim to carry a citation naming the company, form, fiscal year, item and filing date, so that I can open the filing and confirm it before the claim goes into my own work.
 
-**US-09 · Told when the answer is not there** · [#33](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/33) · auditor
+**US-09 · Told when the answer is not there** · [#33](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/33) · auditor · **delivered in [#98](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/98)**
 > I want the system to say the filings do not answer my question, so that silence in the source is reported as silence rather than filled in with something plausible.
 
-**US-10 · Figures checked before I see them** · [#32](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/32) · research analyst
+**US-10 · Figures checked before I see them** · [#32](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/32) · research analyst · **delivered in [#94](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/94)**
 > I want any number in an answer checked against the passage it came from, so that a misread figure is flagged to me instead of being presented with the same confidence as a correct one.
 
-**US-11 · Reported figures, exactly** · [#34](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/34), [#17](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/17) · investor doing due diligence
+**US-11 · Reported figures, exactly** · [#34](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/34), [#17](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/17) · investor doing due diligence · **delivered in [#66](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/66) and [#100](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/100)**
 > I want a question about a reported figure answered from the company's own filed financial data, with the supporting table cited, so that the number is the one the company filed rather than one inferred from prose.
 
 ## Asking the question
 
-**US-12 · Plain English, and I can see what it understood** · [#28](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/28) · research analyst
+**US-12 · Plain English, and I can see what it understood** · [#28](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/28) · research analyst · **delivered in [#76](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/76)**
 > I want to type a question the way I would ask a colleague, and see which company and year the system took from it, so that I can correct a misreading before reading the answer.
 
-**US-13 · One question, several parts** · [#35](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/35) · research analyst
+**US-13 · One question, several parts** · [#35](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/35) · research analyst · **delivered in [#102](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/102)**
 > I want a question that spans two years and two companies answered in one go, so that I am not decomposing my own question into four separate searches and reassembling the result myself.
 
-**US-14 · An answer, not a pile of passages** · [#30](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/30), [#29](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/29) · junior analyst
+**US-14 · An answer, not a pile of passages** · [#30](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/30), [#29](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/29) · junior analyst · **delivered in [#77](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/77) and [#78](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/78)**
 > I want a short written answer built only from the retrieved passages, so that I get a usable paragraph instead of a reading list.
 
 ## Using the system
