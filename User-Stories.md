@@ -4,7 +4,7 @@ Eighteen of the 45 issues in the original backlog have somebody outside the team
 
 Acceptance criteria stay on the issues rather than being copied here, so there is one version to keep current. Each story links to the issue that carries its criteria.
 
-Fourteen of the eighteen are delivered, each marked with the pull request that closed its issue. The four still open, US-15 to US-18, are all the app's.
+Fifteen of the eighteen are delivered, each marked with the pull request that closed its issue. The three still open, US-16 to US-18, are all the app's.
 
 ## Personas
 
@@ -28,7 +28,7 @@ Fourteen of the eighteen are delivered, each marked with the pull request that c
 **US-04 · Both searches, no choosing** · [#20](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/20) · research analyst · **delivered in [#73](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/73)**
 > I want keyword and meaning-based search run together and merged, so that I do not have to decide in advance which kind of search my question needs.
 
-**US-05 · A shortlist worth reading** · [#21](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/21) · junior analyst · **delivered in [#93](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/93)**
+**US-05 · A shortlist worth reading** · [#21](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/21) · junior analyst · **delivered by hybrid retrieval's top 16; the reranker built for it in [#93](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/93) was measured and removed in [#113](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/113)**
 > I want the handful of passages most likely to answer the question, not the fifty that were considered, so that checking the evidence takes a minute rather than an afternoon.
 
 **US-06 · The whole passage is searchable** · [#9](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/9) · research analyst · **delivered in [#54](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/54)**
@@ -64,7 +64,7 @@ Fourteen of the eighteen are delivered, each marked with the pull request that c
 
 ## Using the system
 
-**US-15 · Somewhere to ask** · [#38](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/38), [#37](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/37) · junior analyst
+**US-15 · Somewhere to ask** · [#38](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/38), [#37](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/37) · junior analyst · **delivered in [#110](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/110) and [#119](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/119)**
 > I want a web page where I can ask, narrow by company and year, and expand any citation to read the passage behind it, so that using the system needs no setup and no code.
 
 **US-16 · Evidence while the answer is still being written** · [#42](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/42) · research analyst
