@@ -4,7 +4,7 @@ Eighteen of the 45 issues in the original backlog have somebody outside the team
 
 Acceptance criteria stay on the issues rather than being copied here, so there is one version to keep current. Each story links to the issue that carries its criteria.
 
-Fifteen of the eighteen are delivered, each marked with the pull request that closed its issue. The three still open, US-16 to US-18, are all the app's.
+All eighteen are delivered, each marked with the pull request that closed its issue. The last three, US-16 to US-18, are the app's, and merged between 5 and 11 October.
 
 ## Personas
 
@@ -67,13 +67,13 @@ Fifteen of the eighteen are delivered, each marked with the pull request that cl
 **US-15 · Somewhere to ask** · [#38](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/38), [#37](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/37) · junior analyst · **delivered in [#110](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/110) and [#119](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/119)**
 > I want a web page where I can ask, narrow by company and year, and expand any citation to read the passage behind it, so that using the system needs no setup and no code.
 
-**US-16 · Evidence while the answer is still being written** · [#42](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/42) · research analyst
+**US-16 · Evidence while the answer is still being written** · [#42](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/42) · research analyst · **delivered in [#150](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/150), without the one-second promise: evidence shows as soon as retrieval finishes, which depends on index loading**
 > I want the retrieved passages on screen about a second in, with the answer streaming above them, so that I am reading evidence instead of watching a spinner for fifteen seconds.
 
-**US-17 · See what is actually in the corpus** · [#40](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/40) · auditor
+**US-17 · See what is actually in the corpus** · [#40](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/40) · auditor · **delivered in [#125](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/125)**
 > I want to browse by company, year and item, so that I can tell the difference between "the filings do not say this" and "this filing is not loaded".
 
-**US-18 · Compare two configurations** · [#39](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/39) · evaluator
+**US-18 · Compare two configurations** · [#39](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/39) · evaluator · **delivered in [#151](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/151)**
 > I want the same question run through two configurations side by side, so that I can judge which one to trust from its answers rather than from a metrics table.
 
 ## Issues with no user story
