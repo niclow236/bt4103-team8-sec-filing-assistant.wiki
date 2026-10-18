@@ -6,12 +6,27 @@
 
 - **Qwen 3.6 35B on SOCLAAS was more correct than Ministral 3 8B on Mistral, and faster.** We tested it on the 150 team questions, over the same retrieved passages and with the same judge. Judged correctness rose from 0.818 to 0.878. Qwen did better on 36 questions and worse on 16, and a sign test puts the gap at p = 0.008. Median generation time fell from 1.65 s to 1.00 s.
 - **It is as careful about what the filings don't say.** Both abstained on all four unanswerable questions and on one of the 146 answerable ones. Neither produced a malformed answer, cited a source it wasn't shown, or hit the 1,024-token output limit.
-- **Recommendation: use SOCLAAS with `qwen3.6:35b` for hosted answers in the demo and in later evaluation runs, and keep Mistral as the fallback.** Two things to settle first: SOCLAAS's limits for a whole team, which aren't published, and every presenter getting their own key.
+- **Recommendation: use SOCLAAS with `qwen3.6:35b` for hosted answers in the demo and in later evaluation runs, and keep Mistral as the fallback.** Its limits fit the project: 90 requests a minute and an $80 daily budget per user, and every request so far has cost SoC about $0.002 and us nothing. What's left to settle is every presenter getting their own key, and whether a 90-a-minute limit suits the hosted app if it shares one key.
 - **Getting started:** SOCLAAS is a third provider in the code: `LLM_PROVIDER=soclaas` and a `SOCLAAS_API_KEY` in `.env`. Once the branch merges, the app's sidebar offers it beside Ollama and Mistral.
 
 ## What SOCLAAS is
 
 SOCLAAS is NUS School of Computing's LLM gateway "for teaching, learning, experiments, and prototypes", at `https://soclaas-api.comp.nus.edu.sg/v1`. It speaks OpenAI's API, so the code reaches it through LangChain's `ChatOpenAI`. It answers off campus without the VPN. Keys are made with an NUS account at [soclaas-portal.comp.nus.edu.sg](https://soclaas-portal.comp.nus.edu.sg). On 18 October neither the portal nor SoC's [getting-started guide](https://dochub.comp.nus.edu.sg/cf/guides/soclaas/start) loaded off campus while the API did, so you may need to be on campus or on the VPN to make the key.
+
+## Limits and cost
+
+SOCLAAS's usage page says it records each user's API usage for reporting, quotas and auditing, and rejects a request once a limit is passed. The default limits:
+
+| Limit | Default |
+|---|---|
+| Requests | 90 a minute |
+| Usage budget | $80 a day, $800 a month |
+
+The page also lists lifetime credits and model-level access policies, without default values.
+
+SoC pays for the usage. The 352 requests this test sent (both 150-question runs, the probe, and the checks run while building the provider) came to $0.786, about $0.0022 a request on average. A benchmark request carries about 5,150 prompt tokens and 126 output tokens. A full 150-question run costs about $0.34, and a day's budget covers about 36,000 such requests. The requests-a-minute limit is the one that could bind. A replay sent about 11 a minute, one at a time, so it is far from it, but an app serving several people from one key could reach it.
+
+## The models
 
 It serves open-weight models larger than anything on Mistral's free plan. On 18 October `/v1/models` listed `qwen3.6:35b`, `qwen3.6:27b`, `qwen3.8:27b`, `qwen3.5:9b`, `qwen3-vl:32b`, `qwen3-coder-next`, `gemma4:26b`, `llama3.1:8b`, `ornith1.0:35b`, `ornith1.5:35b` and `bge-m3`. It also listed the aliases `default`, `coder` and `coding`, and two testing models, `x-test-1` and `x-test-2`. `default` pointed at Qwen 3.6 35B, but an alias can be repointed, so the code names the model by its ID.
 
@@ -75,7 +90,7 @@ The gain comes mostly from figures and from questions across years. On factual l
 
 **Answers can run long without being cut.** The longest Qwen answer used 887 of the 1,024 output tokens: a full list of Meta's risks that finished on its own. Six answers went past 512. The limit still fits, but it's the first thing to check for a model that writes more.
 
-**Latency is a shared service's on a weekend.** The run went on a Sunday evening, and the repeat at midnight had a median of 1.18 s. Neither run hit a rate limit or needed a retry, over more than 300 SOCLAAS answers in all.
+**Latency is a shared service's on a weekend.** The run went on a Sunday evening, and the repeat at midnight had a median of 1.18 s. Neither run hit a rate limit or needed a retry, over 352 SOCLAAS requests in all.
 
 ## How it differs from Mistral in practice
 
@@ -83,8 +98,9 @@ The gain comes mostly from figures and from questions across years. On factual l
 |---|---|---|
 | Who runs it | Mistral, commercial API, free plan | NUS SoC, for teaching and experiments |
 | Key | personal account and phone verification, console.mistral.ai | NUS account, SOCLAAS portal |
-| Rate limits | published per account: 188 requests a minute for Ministral 3 8B | not published; none hit in our runs |
-| Data use | the free plan may train on requests unless you opt out | policy not checked |
+| Rate limits | per account: 188 requests a minute for Ministral 3 8B | per user: 90 requests a minute, $80 a day, $800 a month; none hit in our runs |
+| Cost to us | free plan | free; SoC pays, about $0.0022 a request here |
+| Data use | the free plan may train on requests unless you opt out | usage is recorded for reporting, quotas and auditing; whether prompts are kept is not stated |
 | Model names | versioned IDs | IDs plus aliases that can be repointed |
 | How the code reaches it | `ChatMistralAI` | `ChatOpenAI`, OpenAI-compatible |
 
@@ -101,7 +117,7 @@ Things to know if you touch the SOCLAAS code in `src/rag/generate.py`:
 - One judge, `ministral-8b-2512`, which is smaller than Qwen and makes visible mistakes (daryl-21).
 - The 150 team questions only. The 1,884 generated XBRL questions were not answered.
 - Retrieval was replayed rather than run, so these times are generation alone.
-- SOCLAAS's limits, availability and data policy weren't checked with SoC.
+- SOCLAAS's availability, and what it keeps of the prompts, weren't checked with SoC. Its limits are its published defaults, which can differ per user.
 
 ## Data
 
