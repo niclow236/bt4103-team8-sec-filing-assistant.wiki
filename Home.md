@@ -177,6 +177,21 @@ The GitHub milestones carry the same dates. At this revision M0–M2 are closed.
 
 ## Decisions
 
+### Which LLM to use
+
+**Recommendation, 19 October 2026: answer with Qwen 3.6 35B on SOCLAAS, and keep Mistral as the fallback.** It needs the team's agreement, and the SOCLAAS provider in [#163](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/163) has to merge first. Until then `main` has no SOCLAAS option, so keep using Mistral.
+
+| Job | Model | Provider | Why |
+|---|---|---|---|
+| Answering, in the app, the demo and new evaluation runs | `qwen3.6:35b` | SOCLAAS | Most correct generator tested: judged correctness 0.878 against Ministral's 0.818 on the 150 team questions, over the same passages. Same abstentions, no malformed answers, median 1.0 s. Free to the team, within 90 requests a minute ([SOCLAAS API Test](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/wiki/SOCLAAS-API-Test)) |
+| Fallback, when SOCLAAS is down or a limit is hit | `ministral-8b-2512` | Mistral | Today's hosted model, 0.818 on the same test. One click away in the app's sidebar |
+| No network at all | `llama3.2:3b` | Ollama | Needs no key or connection, but takes minutes an answer on a laptop. A last resort |
+| Judging evaluation runs | `ministral-8b-2512` | Mistral | Every recorded score was judged by it. A new row is only comparable with them under the same judge, so changing it means re-judging every row |
+
+How to switch, once #163 merges: make a key with your NUS account at [soclaas-portal.comp.nus.edu.sg](https://soclaas-portal.comp.nus.edu.sg), then set `LLM_PROVIDER=soclaas` and `SOCLAAS_API_KEY=<your key>` in your own `.env`. The app then opens on SOCLAAS, and Mistral and Ollama stay in the sidebar. Leave `LLM_MODEL` unset, since the code pins `qwen3.6:35b` by its ID, never SOCLAAS's `default` alias. Ollama stays the code's default provider, so a fresh clone with no keys still runs.
+
+### Earlier decisions
+
 Settled in [#54](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/54), merged 9 Sep:
 
 - **Chunk size is 1,800 characters.** At the previous 4,000, a 512-token embedder would have truncated about half of every passage at embed time with no warning. Passages over 2,048 characters are now 0.07%. The sweep in [#135](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/135), merged 8 October, measured what had been reasoned. Given the same number of passages a larger passage ranks better, because it is more text: BM25 finds a supporting passage in the top 10 for 63.4% of 1,490 questions at 1,200 characters and 71.9% at 4,000. Given the room in the prompt the app sends, 4,000 is last for all three retrievers, and hybrid is level at 1,200, 1,800 and 2,400 (79.5%, 80.2%, 80.3% over the FY2025 filings). bge reads only the first 512 tokens of 2.5% of passages at 2,400 and 52.8% at 4,000. So 1,800 stays. The dense and hybrid rows cover the 15 FY2025 filings only, and every question in the sweep is a generated figure lookup.
@@ -206,7 +221,7 @@ Settled since:
 Still open:
 
 1. **Whose key the hosted app uses.** Each member's own key suits development. The app, once it is hosted, needs a key on the host, and whose Mistral account that comes from has not been decided.
-2. **Whether hosted answers move to SOCLAAS.** The [SOCLAAS API Test](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/wiki/SOCLAAS-API-Test) recommends Qwen 3.6 35B on SOCLAAS for the demo and later evaluations, with Mistral as the fallback. Its default limits (90 requests a minute, $80 a day per user) fit the demo, and SoC pays for usage, about $0.0022 a request. Each presenter needs an NUS SOCLAAS key, and what SOCLAAS keeps of the prompts has not been checked.
+2. **Whether hosted answers move to SOCLAAS.** Recommended in [Which LLM to use](#which-llm-to-use) above. It waits on the team's agreement and on #163 merging. What SOCLAAS keeps of the prompts has not been checked.
 3. **How the C5 row is reported.** [#44](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/44) still lists C0–C6. [#155](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/155) proposes a row for the MiniLM reranker, measured on the full benchmark and rejected, and asks the team to agree to that by approving the PR. [#158](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/158) keeps C5 in the matrix as an experimental row.
 4. **Whether C1–C3 use the facts store.** At present only C4 does ([#156](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/156)). Either the README and code comments say the facts route needs the metadata filter and the ablation numbers stand, or the lookup reads the parsed question's company and year, and C1–C3 must be measured again. On Compare, a figure question set C1 against C4 currently compares the model with the facts store, not one retriever with another.
 
