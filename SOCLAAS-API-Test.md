@@ -11,7 +11,7 @@
 
 ## What SOCLAAS is
 
-SOCLAAS is NUS School of Computing's LLM gateway "for teaching, learning, experiments, and prototypes", at `https://soclaas-api.comp.nus.edu.sg/v1`. It speaks OpenAI's API, so the code reaches it through LangChain's `ChatOpenAI`. It answers off campus without the VPN. Keys are made with an NUS account at [soclaas-portal.comp.nus.edu.sg](https://soclaas-portal.comp.nus.edu.sg). On 18 October neither the portal nor SoC's [getting-started guide](https://dochub.comp.nus.edu.sg/cf/guides/soclaas/start) loaded off campus while the API did, so you may need to be on campus or on the VPN to make the key.
+SOCLAAS is NUS School of Computing's LLM gateway "for teaching, learning, experiments, and prototypes", at `https://soclaas-api.comp.nus.edu.sg/v1`. It speaks OpenAI's API, so the code reaches it through LangChain's `ChatOpenAI`. It answers off campus without the VPN. Keys are made at [soclaas-portal.comp.nus.edu.sg](https://soclaas-portal.comp.nus.edu.sg) with a School of Computing (SoC) account, which you can activate at [mysoc.nus.edu.sg/~newacct](https://mysoc.nus.edu.sg/~newacct) if you have not. On 18 October neither the portal nor SoC's [getting-started guide](https://dochub.comp.nus.edu.sg/cf/guides/soclaas/start) loaded off campus while the API did, so you may need to be on campus or on the VPN to make the key.
 
 ## Limits and cost
 
@@ -97,7 +97,7 @@ The gain comes mostly from figures and from questions across years. On factual l
 | | Mistral | SOCLAAS |
 |---|---|---|
 | Who runs it | Mistral, commercial API, free plan | NUS SoC, for teaching and experiments |
-| Key | personal account and phone verification, console.mistral.ai | NUS account, SOCLAAS portal |
+| Key | personal account and phone verification, console.mistral.ai | SoC account, SOCLAAS portal |
 | Rate limits | per account: 188 requests a minute for Ministral 3 8B | per user: 90 requests a minute, $80 a day, $800 a month; none hit in our runs |
 | Cost to us | free plan | free; SoC pays, about $0.0022 a request here |
 | Data use | the free plan may train on requests unless you opt out | usage is recorded for reporting, quotas and auditing; whether prompts are kept is not stated |

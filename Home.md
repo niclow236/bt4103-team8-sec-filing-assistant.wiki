@@ -188,7 +188,7 @@ The GitHub milestones carry the same dates. At this revision M0–M2 are closed.
 | No network at all | `llama3.2:3b` | Ollama | Needs no key or connection, but takes minutes an answer on a laptop. A last resort |
 | Judging evaluation runs | `ministral-8b-2512` | Mistral | Every recorded score was judged by it. A new row is only comparable with them under the same judge, so changing it means re-judging every row |
 
-How to switch, once #163 merges: make a key with your NUS account at [soclaas-portal.comp.nus.edu.sg](https://soclaas-portal.comp.nus.edu.sg), then set `LLM_PROVIDER=soclaas` and `SOCLAAS_API_KEY=<your key>` in your own `.env`. The app then opens on SOCLAAS, and Mistral and Ollama stay in the sidebar. Leave `LLM_MODEL` unset, since the code pins `qwen3.6:35b` by its ID, never SOCLAAS's `default` alias. Ollama stays the code's default provider, so a fresh clone with no keys still runs.
+How to switch, once #163 merges: make a key with your School of Computing (SoC) account at [soclaas-portal.comp.nus.edu.sg](https://soclaas-portal.comp.nus.edu.sg), then set `LLM_PROVIDER=soclaas` and `SOCLAAS_API_KEY=<your key>` in your own `.env`. The app then opens on SOCLAAS, and Mistral and Ollama stay in the sidebar. Leave `LLM_MODEL` unset, since the code pins `qwen3.6:35b` by its ID, never SOCLAAS's `default` alias. Ollama stays the code's default provider, so a fresh clone with no keys still runs.
 
 ### Earlier decisions
 
