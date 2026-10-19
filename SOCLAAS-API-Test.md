@@ -1,6 +1,6 @@
 # SOCLAAS API: Qwen 3.6 35B against Ministral
 
-**Date:** 16–19 October 2026 · **Issue:** [#163](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/163) · **Branch:** `feature/163-soclaas-provider`, from `main` at `24affc3`, not yet pushed or opened as a pull request · **Run by:** Jarren
+**Date:** 16–19 October 2026 · **Issue:** [#163](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/163) · **Branch:** `feature/163-soclaas-provider`, from `main` at `24affc3`, in review as [PR #177](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/177) · **Run by:** Jarren
 
 ## Summary
 
