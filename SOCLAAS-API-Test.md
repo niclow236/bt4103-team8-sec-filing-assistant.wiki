@@ -1,13 +1,13 @@
 # SOCLAAS API: Qwen 3.6 35B against Ministral
 
-**Date:** 16–19 October 2026 · **Issue:** [#163](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/163) · **Branch:** `feature/163-soclaas-provider`, from `main` at `24affc3`, in review as [PR #177](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/177) · **Run by:** Jarren
+**Date:** 16–19 October 2026 · **Issue:** [#163](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/163) · **Branch:** `feature/163-soclaas-provider`, from `main` at `24affc3`, merged in [PR #177](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/177) on 19 October · **Run by:** Jarren
 
 ## Summary
 
 - **Qwen 3.6 35B on SOCLAAS was more correct than Ministral 3 8B on Mistral, and faster.** We tested it on the 150 team questions, over the same retrieved passages and with the same judge. Judged correctness rose from 0.818 to 0.878. Qwen did better on 36 questions and worse on 16, and a sign test puts the gap at p = 0.008. Median generation time fell from 1.65 s to 1.00 s.
 - **It is as careful about what the filings don't say.** Both abstained on all four unanswerable questions and on one of the 146 answerable ones. Neither produced a malformed answer, cited a source it wasn't shown, or hit the 1,024-token output limit.
-- **Recommendation: use SOCLAAS with `qwen3.6:35b` for hosted answers in the demo and in later evaluation runs, and keep Mistral as the fallback.** Its limits fit the project: 90 requests a minute and an $80 daily budget per user, and every request so far has cost SoC about $0.002 and us nothing. What's left to settle is every presenter getting their own key, and whether a 90-a-minute limit suits the hosted app if it shares one key.
-- **Getting started:** SOCLAAS is a third provider in the code: `LLM_PROVIDER=soclaas` and a `SOCLAAS_API_KEY` in `.env`. Once the branch merges, the app's sidebar offers it beside Ollama and Mistral.
+- **Decision, 19 October: the hosted app and the demo answer with SOCLAAS and `qwen3.6:35b`, with Mistral as the fallback.** Its limits fit the project: 90 requests a minute and an $80 daily budget per user, and every request so far has cost SoC about $0.002 and us nothing. Every presenter getting their own key, and checking that a 90-a-minute limit suits the hosted app if it shares one key, are [#179](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/179).
+- **Getting started:** SOCLAAS is a third provider in the code: `LLM_PROVIDER=soclaas` and a `SOCLAAS_API_KEY` in `.env`. The app's sidebar offers it beside Ollama and Mistral.
 
 ## What SOCLAAS is
 
