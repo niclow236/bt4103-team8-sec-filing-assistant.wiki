@@ -179,7 +179,7 @@ The GitHub milestones carry the same dates. At this revision M0–M2 are closed.
 
 ### Which LLM to use
 
-**Decided, 19 October 2026: the hosted app and the demo answer with Qwen 3.6 35B on SOCLAAS, and Mistral is the fallback.** SOCLAAS reached `main` the same day, in [#177](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/177). Setting the hosted app up on it, and a key for each presenter, is [#179](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/179).
+**Decided, 19 October 2026: the hosted app and the demo answer with Qwen 3.6 35B on SOCLAAS, and Mistral is the fallback.** SOCLAAS reached `main` the same day, in [#177](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/177). Setting the hosted app up on it, and a key for each presenter, was [#179](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/179), closed 28 October.
 
 | Job | Model | Provider | Why |
 |---|---|---|---|
@@ -189,6 +189,8 @@ The GitHub milestones carry the same dates. At this revision M0–M2 are closed.
 | Judging evaluation runs | `ministral-8b-2512` | Mistral | Every recorded score was judged by it. A new row is only comparable with them under the same judge, so changing it means re-judging every row |
 
 How to switch: make a key with your School of Computing (SoC) account at [soclaas-portal.comp.nus.edu.sg](https://soclaas-portal.comp.nus.edu.sg), then set `LLM_PROVIDER=soclaas` and `SOCLAAS_API_KEY=<your key>` in your own `.env`. The app then opens on SOCLAAS, and Mistral and Ollama stay in the sidebar. Leave `LLM_MODEL` unset, since the code pins `qwen3.6:35b` by its ID, never SOCLAAS's `default` alias. Ollama stays the code's default provider, so a fresh clone with no keys still runs.
+
+The hosted app will be handed over to Prof Oh and run on her SOCLAAS key, with a Mistral key on the host for the fallback. Each presenter answers with their own key. SOCLAAS's limits are per SoC account, not per key: 90 requests a minute and $80 a day by default. A question on Ask makes at most one SOCLAAS request and a comparison on Compare makes two. A refused question, a facts-store answer and an empty search make none, and the app never retries. So one account allows about 90 questions or 45 comparisons a minute ([#199](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/199)). The prompts hold only public SEC filings and the user's question, so the team has not pursued what SOCLAAS keeps of them.
 
 ### Earlier decisions
 
@@ -220,10 +222,8 @@ Settled since:
 
 Still open:
 
-1. **Whose keys the hosted app uses.** Each member's own key suits development. The app, once it is hosted, needs keys on the host: a SOCLAAS key, and a Mistral key for the fallback. Whose accounts they come from, and whether one SOCLAAS key's 90 requests a minute fits the demo, are part of [#179](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/179).
-2. **What SOCLAAS keeps of the prompts.** Its usage page says usage is recorded for reporting, quotas and auditing, but not whether prompt text is kept. Asking SoC is part of [#179](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/179).
-3. **How the C5 row is reported.** [#44](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/44) still lists C0–C6. [#155](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/155) proposes a row for the MiniLM reranker, measured on the full benchmark and rejected, and asks the team to agree to that by approving the PR. [#158](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/158) keeps C5 in the matrix as an experimental row.
-4. **Whether C1–C3 use the facts store.** At present only C4 does ([#156](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/156)). Either the README and code comments say the facts route needs the metadata filter and the ablation numbers stand, or the lookup reads the parsed question's company and year, and C1–C3 must be measured again. On Compare, a figure question set C1 against C4 currently compares the model with the facts store, not one retriever with another.
+1. **How the C5 row is reported.** [#44](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/44) still lists C0–C6. [#155](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/155) proposes a row for the MiniLM reranker, measured on the full benchmark and rejected, and asks the team to agree to that by approving the PR. [#158](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/158) keeps C5 in the matrix as an experimental row.
+2. **Whether C1–C3 use the facts store.** At present only C4 does ([#156](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues/156)). Either the README and code comments say the facts route needs the metadata filter and the ablation numbers stand, or the lookup reads the parsed question's company and year, and C1–C3 must be measured again. On Compare, a figure question set C1 against C4 currently compares the model with the facts store, not one retriever with another.
 
 ## Team
 
