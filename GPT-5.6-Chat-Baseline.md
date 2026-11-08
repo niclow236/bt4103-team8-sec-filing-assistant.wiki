@@ -83,6 +83,8 @@ The Home page names "general-purpose LLMs" as a failure mode: they "can invent f
 
 What it does not give is a citation the reader can check against a passage. Its sources are URLs and section names it wrote itself, where the pipeline resolves each citation to a stored passage. Until `source-check.csv` is filled in, nothing shows whether those URLs open, point to the right filing, or state the answer.
 
+For contrast, the matrix's own answer model, given the 150 team questions with no passages at all, scored 0.039 and declined 143 of them ([Closed-Book Baseline](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/wiki/Closed-Book-Baseline)). GPT-5.6's sec.gov sources suggest it read the filings on the web, so it is closer to a retrieval system than to that run.
+
 ## Still to do
 
 1. **Fill in `source-check.csv` by hand.** For each answer, open each URL and record whether it opens, whether it is the right company's 10-K for the right year, and whether it states the answer.
