@@ -1,6 +1,6 @@
 # GPT-5.6 in ChatGPT against the pipeline
 
-**Date:** 8 November 2026 · **Scored with:** `tools/score_chat_baseline.py`, not yet on `main` · **Compared with:** the archived run `full-matrix-20261017` · **Run by:** Jarren
+**Date:** 8 November 2026 · **Scored with:** `tools/score_chat_baseline.py`, in review as [PR #220](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/220) · **Compared with:** the archived run `full-matrix-20261017` · **Run by:** Jarren
 
 ## Summary
 
@@ -19,7 +19,7 @@ A ChatGPT session with GPT-5.6 was given the prompt and returned one JSON Lines 
 Scoring matches the C0–C6 study's. The judge is `ministral-8b-2512` on Mistral with rubric `answer-quality-v1`. A refusal scores 1 on an unanswerable question and 0 otherwise, and an answer to an unanswerable question scores 0.
 
 ```bash
-python tools/score_chat_baseline.py results/chat-baseline/chat-baseline-answers.jsonl \
+python tools/score_chat_baseline.py docs/evaluation/chat-baseline-20261108-answers.jsonl \
     --matrix-dir results/full-matrix-20261017
 ```
 
@@ -89,4 +89,4 @@ What it does not give is a citation the reader can check against a passage. Its 
 2. **Check `anqi-14`'s gold answer.** Both the chat and C4 scored 0, and the chat's $6,994.0 million may be total deferred revenue where the gold is the current portion.
 3. **Run a second session** and score it with `--run2`, to see how much the chat's answers change between sessions.
 4. **Compare against `full-matrix-20261021`**, the current run, once its per-question answers are on hand.
-5. **Commit `tools/score_chat_baseline.py` and `tools/llm_only_baseline.py`.** Both are untracked, so no one else can re-run this yet. The scorer's docstring also names `results/full-matrix-20261021` as the matrix directory, which this run did not have.
+5. **Merge [PR #220](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/pull/220).** It adds both baseline scripts and commits this session's answers and summary as `docs/evaluation/chat-baseline-20261108-*`, so anyone can re-run the score.
