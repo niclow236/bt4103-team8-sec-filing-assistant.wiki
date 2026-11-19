@@ -5,7 +5,7 @@
 **Team 8** · BT4103 Business Analytics Capstone · NUS School of Computing · AY26/27 Semester 1
 Sponsor: Prof Oh Hyelim · Final presentation **13 November 2026**
 
-Setup and how to run the pipeline are in the [README](https://github.com/niclow236/bt4103-team8-sec-filing-assistant#readme). The backlog is in [Milestones](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/milestones) and [Issues](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues), and the eighteen end-user stories behind them are in [User Stories](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/wiki/User-Stories).
+To run the app on your own computer, follow [Getting Started](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/wiki/Getting-Started). How to run the pipeline is in the [README](https://github.com/niclow236/bt4103-team8-sec-filing-assistant#readme). The backlog is in [Milestones](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/milestones) and [Issues](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/issues), and the eighteen end-user stories behind them are in [User Stories](https://github.com/niclow236/bt4103-team8-sec-filing-assistant/wiki/User-Stories).
 
 *Page last reconciled against the code on 4 November 2026, at commit `47bddd0`.*
 
