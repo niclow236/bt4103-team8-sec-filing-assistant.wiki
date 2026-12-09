@@ -96,11 +96,11 @@ The gain comes mostly from figures and from questions across years. On factual l
 
 | | Mistral | SOCLAAS |
 |---|---|---|
-| Who runs it | Mistral, commercial API, free plan | NUS SoC, for teaching and experiments |
+| Who runs it | Mistral, commercial API; tested on its free plan | NUS SoC, for teaching and experiments |
 | Key | personal account and phone verification, console.mistral.ai | SoC account, SOCLAAS portal |
-| Rate limits | per account: 188 requests a minute for Ministral 3 8B | per user: 90 requests a minute, $80 a day, $800 a month; none hit in our runs |
-| Cost to us | free plan | free; SoC pays, about $0.0022 a request here |
-| Data use | the free plan may train on requests unless you opt out | usage is recorded for reporting, quotas and auditing; whether prompts are kept is not stated |
+| Rate limits | per account: 188 requests a minute for Ministral 3 8B on the free plan, when tested | per user: 90 requests a minute, $80 a day, $800 a month; none hit in our runs |
+| Cost to us | free when tested; since December 2026 Mistral charges for API usage | free; SoC pays, about $0.0022 a request here |
+| Data use | the free plan used here could train on requests unless you opted out | usage is recorded for reporting, quotas and auditing; whether prompts are kept is not stated |
 | Model names | versioned IDs | IDs plus aliases that can be repointed |
 | How the code reaches it | `ChatMistralAI` | `ChatOpenAI`, OpenAI-compatible |
 
