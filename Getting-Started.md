@@ -51,6 +51,8 @@ workflow.
      [Setting up SOCLAAS](https://github.com/niclow236/bt4103-team8-sec-filing-assistant#setting-up-soclaas) shows how to make a key.
    - optionally, do the same for `# MISTRAL_API_KEY=`, the fallback when
      SOCLAAS is down. [Setting up Mistral](https://github.com/niclow236/bt4103-team8-sec-filing-assistant#setting-up-mistral) shows how.
+     Mistral now charges for API usage, so this key needs billing set up on
+     your Mistral account, and each answer from it costs money.
 
    `.env` is git-ignored, so your keys stay on your computer.
 
